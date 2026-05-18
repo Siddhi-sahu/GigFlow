@@ -7,7 +7,7 @@ A MERN + TypeScript lead management dashboard for the Full Stack Internship assi
 - JWT authentication with registration, login, protected routes, bcrypt password hashing, and auth middleware.
 - Role-based access control with `admin` and `sales` users.
 - Lead CRUD with fields for name, email, status, source, creator, and timestamps.
-- Sales users only see and manage their own leads; admins can see all leads and delete leads.
+- Sales users only see and manage their own leads; admins can see and manage all leads.
 - Combined backend filters for status, source, name/email search, and latest/oldest sorting.
 - Backend pagination with a fixed maximum of 10 records per page and response metadata.
 - Debounced frontend search.
@@ -76,7 +76,7 @@ docker compose up --build
 4. Change sorting between latest and oldest.
 5. Create more than 10 leads and verify pagination.
 6. Export CSV and confirm it contains the currently filtered set.
-7. Register a sales user and confirm that user only sees their own leads and cannot delete leads.
+7. Register a sales user and confirm that user only sees, updates, and deletes their own leads.
 8. Toggle dark mode from the header or auth screens.
 
 ## Verification Commands

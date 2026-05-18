@@ -122,9 +122,10 @@ export const updateLead = asyncHandler<AuthRequest>(async (req, res: Response) =
   res.status(200).json({ success: true, data: updated });
 });
 
-// DELETE /api/leads/:id  (admin only — enforced in route)
+// DELETE /api/leads/:id
 export const deleteLead = asyncHandler<AuthRequest>(async (req, res: Response) => {
   const lead = await getLeadOrThrow(String(req.params.id));
+  ensureLeadAccess(req, lead);
   await lead.deleteOne();
 
   res.status(200).json({ success: true, message: 'Lead deleted' });

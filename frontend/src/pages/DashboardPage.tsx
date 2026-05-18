@@ -20,7 +20,7 @@ const defaultPagination: PaginationMeta = {
 };
 
 const DashboardPage = () => {
-    const { user, logout, isAdmin } = useAuth();
+    const { user, logout } = useAuth();
 
     const [leads, setLeads]           = useState<Lead[]>([]);
     const [loading, setLoading]       = useState(false);
@@ -161,7 +161,6 @@ const DashboardPage = () => {
             <>
                 <LeadsTable
                 leads={leads}
-                isAdmin={isAdmin}
                 onEdit={handleEdit}
                 onDelete={handleDelete}
                 />

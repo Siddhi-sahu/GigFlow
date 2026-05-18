@@ -5,12 +5,11 @@ import { Pencil, Trash2 } from 'lucide-react';
 
 interface Props {
     leads: Lead[];
-    isAdmin: boolean;
     onEdit: (lead: Lead) => void;
     onDelete: (id: string) => void;
 }
 
-const LeadsTable = ({ leads, isAdmin, onEdit, onDelete }: Props) => {
+const LeadsTable = ({ leads, onEdit, onDelete }: Props) => {
     if (leads.length === 0) {
         return (
         <div className="text-center py-16 text-gray-400 dark:text-slate-400">
@@ -52,15 +51,13 @@ const LeadsTable = ({ leads, isAdmin, onEdit, onDelete }: Props) => {
                     >
                         <Pencil size={15} />
                     </button>
-                    {isAdmin && (
-                        <button
-                        onClick={() => onDelete(lead._id)}
-                        className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded transition dark:text-slate-500 dark:hover:bg-red-950/50 dark:hover:text-red-300"
-                        aria-label={`Delete ${lead.name}`}
-                        >
-                        <Trash2 size={15} />
-                        </button>
-                    )}
+                    <button
+                    onClick={() => onDelete(lead._id)}
+                    className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded transition dark:text-slate-500 dark:hover:bg-red-950/50 dark:hover:text-red-300"
+                    aria-label={`Delete ${lead.name}`}
+                    >
+                    <Trash2 size={15} />
+                    </button>
                     </div>
                 </td>
                 </tr>

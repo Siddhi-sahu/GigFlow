@@ -148,7 +148,7 @@ Body:
 
 `DELETE /leads/:id`
 
-Protected. Admin only.
+Protected. Admins can delete any lead. Sales users can delete only their own leads.
 
 ### Export CSV
 

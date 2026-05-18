@@ -7,7 +7,7 @@ import {
   deleteLead,
   exportLeadsCSV,
 } from '../controllers/lead.controller';
-import { protect, adminOnly } from '../middleware/auth';
+import { protect } from '../middleware/auth';
 import { validateRequest } from '../middleware/validate';
 import {
   createLeadValidator,
@@ -26,6 +26,6 @@ router.get('/', listLeadsValidator, validateRequest, getLeads);
 router.get('/:id', leadIdValidator, validateRequest, getLead);
 router.post('/', createLeadValidator, validateRequest, createLead);
 router.put('/:id', updateLeadValidator, validateRequest, updateLead);
-router.delete('/:id', adminOnly, leadIdValidator, validateRequest, deleteLead);
+router.delete('/:id', leadIdValidator, validateRequest, deleteLead);
 
 export default router;
