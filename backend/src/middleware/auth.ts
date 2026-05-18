@@ -12,7 +12,13 @@ export const protect = (req: AuthRequest, res: Response, next: NextFunction): vo
 
     try {
         const token = authHeader.split(' ')[1];
-        const decoded = jwt.verify(token, process.env.JWT_SECRET as string) as AuthPayload;
+        const secret = process.env.JWT_SECRET;
+        if (!secret) {
+            res.status(500).json({ success: false, message: 'JWT secret is not configured' });
+            return;
+        }
+
+        const decoded = jwt.verify(token, secret) as AuthPayload;
         req.user = decoded;
         next();
     } catch {

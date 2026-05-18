@@ -20,6 +20,13 @@ export interface Lead {
     updatedAt: string;
 }
 
+export interface LeadInput {
+    name: string;
+    email: string;
+    status: LeadStatus;
+    source: LeadSource;
+}
+
 export interface PaginationMeta {
     total: number;
     page: number;
